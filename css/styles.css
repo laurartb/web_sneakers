@@ -1,0 +1,217 @@
+/* =========================================================
+   SNEAKERS · estilos
+   Estilo limpio: fondo claro, mucho aire y los modelos
+   "flotando" sin caja ni fondo.
+   ========================================================= */
+
+:root {
+    --fondo: #f5f4f1;
+    --tinta: #141414;
+    --gris: #6f6c66;
+    --acento: #ff5a1f;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--tinta);
+    font-family: "Inter", system-ui, sans-serif;
+}
+
+
+/* ---------- CABECERA ---------- */
+.cabecera {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100svh;
+    padding: 2rem 1.25rem;
+    overflow: clip;
+    text-align: center;
+}
+
+/* el canvas del shader ocupa toda la cabecera, por detrás */
+.cabecera-fondo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    /* si no hay WebGL, al menos se ve un degradado */
+    background: linear-gradient(135deg, #f7e9dc, #e4e8f3 55%, #f5f4f1);
+}
+
+/* ---------- TÍTULO CON TIPOGRAFÍA VARIABLE ----------
+   Anybody tiene dos ejes: wght (grosor 100-900) y wdth (anchura 50-150).
+   Con font-variation-settings los animamos como cualquier otra propiedad. */
+.titulo {
+    margin: 0;
+    font-family: "Anybody", sans-serif;
+    font-size: clamp(4rem, 22vw, 13rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    font-variation-settings: "wght" 300, "wdth" 60;
+}
+
+.titulo span {
+    display: inline-block;
+    animation: respirar 3.2s ease-in-out infinite alternate;
+}
+
+/* cada letra empieza un poco más tarde: efecto "ola" */
+.titulo span:nth-child(1) { animation-delay: 0s; }
+.titulo span:nth-child(2) { animation-delay: 0.15s; }
+.titulo span:nth-child(3) { animation-delay: 0.3s; }
+.titulo span:nth-child(4) { animation-delay: 0.45s; }
+.titulo span:nth-child(5) { animation-delay: 0.6s; }
+.titulo span:nth-child(6) { animation-delay: 0.75s; }
+.titulo span:nth-child(7) { animation-delay: 0.9s; }
+.titulo span:nth-child(8) { animation-delay: 1.05s; }
+
+@keyframes respirar {
+    from { font-variation-settings: "wght" 200, "wdth" 60; }
+    to   { font-variation-settings: "wght" 900, "wdth" 120; }
+}
+
+.cabecera-texto {
+    margin: 1.5rem 0 0;
+    color: var(--gris);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.cabecera-aviso {
+    position: absolute;
+    bottom: 2rem;
+    margin: 0;
+    color: var(--gris);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+
+/* ---------- BLOQUES DE CADA ZAPATILLA ----------
+   Móvil: una columna (texto arriba, modelo abajo).
+   Escritorio: dos columnas. */
+.bloque {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    height: 100svh;            /* cada bloque ocupa una pantalla: ScrollTrigger lo fija (pin) */
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 2rem;
+}
+
+@media (min-width: 768px) {
+    .bloque {
+        grid-template-columns: 1fr 1.5fr;
+        grid-template-rows: none;
+        gap: 3rem;
+        padding: 2rem 2.5rem;
+    }
+
+    /* el bloque invertido: el modelo pasa a la primera columna */
+    .bloque--invertido {
+        grid-template-columns: 1.5fr 1fr;
+    }
+    .bloque--invertido .bloque-modelo {
+        order: -1;
+    }
+}
+
+.bloque-numero {
+    margin: 0;
+    color: var(--acento);
+    font-family: "Anybody", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.bloque-texto h2 {
+    margin: 0.4rem 0 1rem;
+    font-family: "Anybody", sans-serif;
+    font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+    font-variation-settings: "wght" 800, "wdth" 75;
+    line-height: 0.95;
+}
+
+.bloque-texto p:last-child {
+    max-width: 26rem;
+    margin: 0;
+    color: var(--gris);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+/* contenedor del modelo: es el que "flota" arriba y abajo */
+.bloque-modelo {
+    height: 100%;
+    min-height: 0;
+    animation: flotar 4s ease-in-out infinite alternate;
+}
+
+@keyframes flotar {
+    from { transform: translateY(-12px); }
+    to   { transform: translateY(12px); }
+}
+
+
+/* ---------- MODEL-VIEWER SIN FONDO NI MARCO ---------- */
+model-viewer {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: transparent;   /* el fondo de la web se ve a través */
+    --poster-color: transparent;
+}
+
+/* pantalla de carga mínima: una línea que se va llenando */
+.carga {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8rem;
+    height: 2px;
+    background: #dedbd4;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.5s;
+}
+.carga-barra {
+    display: block;
+    width: 0%;
+    height: 100%;
+    background: var(--tinta);
+}
+.carga.oculta {
+    opacity: 0;
+}
+
+
+/* ---------- PIE ---------- */
+.pie {
+    padding: 3rem 1.5rem;
+    color: var(--gris);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+
+/* ---------- MOVIMIENTO REDUCIDO ----------
+   Si el usuario lo pide en su sistema, quitamos las animaciones. */
+@media (prefers-reduced-motion: reduce) {
+    .titulo span,
+    .bloque-modelo {
+        animation: none;
+    }
+    .titulo {
+        font-variation-settings: "wght" 800, "wdth" 100;
+    }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNEAKERS · model-viewer + ScrollTrigger</title>
+
+    <!-- Tipografías: Anybody es VARIABLE (peso y anchura se pueden animar) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS de Lenis y el nuestro -->
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- model-viewer (ojo: type="module") -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+
+    <!-- ================= CABECERA ================= -->
+    <header class="cabecera">
+        <!-- Fondo con shader: lo dibuja js/fondo.js -->
+        <canvas id="fondo" class="cabecera-fondo" aria-hidden="true"></canvas>
+
+        <!-- Cada letra en su <span> para animarlas con un pequeño retraso entre ellas -->
+        <h1 class="titulo" aria-label="Sneakers">
+            <span aria-hidden="true">S</span><span aria-hidden="true">N</span><span aria-hidden="true">E</span><span aria-hidden="true">A</span><span aria-hidden="true">K</span><span aria-hidden="true">E</span><span aria-hidden="true">R</span><span aria-hidden="true">S</span>
+        </h1>
+        <p class="cabecera-texto">Tres zapatillas en 3D. Baja para verlas girar.</p>
+        <p class="cabecera-aviso">Scroll ↓</p>
+    </header>
+
+    <main>
+        <!-- ================= MODELO 1 · texto a la izquierda, modelo a la derecha ================= -->
+        <section class="bloque">
+            <div class="bloque-texto">
+                <p class="bloque-numero">01</p>
+                <h2>Salomon XT-6</h2>
+                <p>Nacida en la montaña y adoptada por la ciudad. Suela con mucho agarre, cordones rápidos y una silueta que ya es un clásico.</p>
+            </div>
+            <div class="bloque-modelo">
+                <model-viewer
+                    src="models/salomon-xt6.glb"
+                    alt="Zapatilla Salomon XT-6 escaneada en 3D"
+                    camera-orbit="-60deg 75deg 220%"
+                    max-camera-orbit="Infinity 180deg 300%">
+                    <div slot="progress-bar" class="carga"><span class="carga-barra"></span></div>
+                </model-viewer>
+            </div>
+        </section>
+
+        <!-- ================= MODELO 2 · al revés: modelo a la izquierda, texto a la derecha ================= -->
+        <section class="bloque bloque--invertido">
+            <div class="bloque-texto">
+                <p class="bloque-numero">02</p>
+                <h2>Nike 4X</h2>
+                <p>Formas simples y volumen exagerado. Un diseño que parece más un juguete que una zapatilla, y por eso funciona.</p>
+            </div>
+            <div class="bloque-modelo">
+                <model-viewer
+                    src="models/nike-4x.glb"
+                    alt="Zapatilla Nike de formas geométricas en 3D"
+                    camera-orbit="-60deg 75deg 220%"
+                    max-camera-orbit="Infinity 180deg 300%">
+                    <div slot="progress-bar" class="carga"><span class="carga-barra"></span></div>
+                </model-viewer>
+            </div>
+        </section>
+
+        <!-- ================= MODELO 3 · igual que el primero ================= -->
+        <section class="bloque">
+            <div class="bloque-texto">
+                <p class="bloque-numero">03</p>
+                <h2>Sneakers Seen</h2>
+                <p>Un par completo, cordones incluidos. El último paso de la colección antes de volver a empezar.</p>
+            </div>
+            <div class="bloque-modelo">
+                <model-viewer
+                    src="models/sneakers-seen.glb"
+                    alt="Par de zapatillas en 3D"
+                    camera-orbit="-60deg 75deg 220%"
+                    max-camera-orbit="Infinity 180deg 300%">
+                    <div slot="progress-bar" class="carga"><span class="carga-barra"></span></div>
+                </model-viewer>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>Modelos 3D de Sketchfab · Ejemplo de clase, Maquetación Web con Hojas de Estilo</p>
+    </footer>
+
+    <!-- GSAP, ScrollTrigger y Lenis, y después nuestro JS -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+    <script src="js/fondo.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
